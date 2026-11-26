@@ -40,20 +40,12 @@ export default function NotFound() {
         </div>
 
         <div className="flex flex-col gap-3">
-          <Typography
-            component="h1"
-            variant="h4"
-            color="text.primary"
-            className="font-semibold"
-          >
+          <Typography component="h1" variant="h4" color="text.primary" className="font-semibold">
             Page not found
           </Typography>
-          <Typography
-            color="text.secondary"
-            className="max-w-md leading-relaxed"
-          >
-            The page you're looking for doesn't exist or has moved. Check the
-            address for typos, or go back to where you were.
+          <Typography color="text.secondary" className="max-w-md leading-relaxed">
+            The page you're looking for doesn't exist or has moved. Check the address for typos, or
+            go back to where you were.
           </Typography>
         </div>
 

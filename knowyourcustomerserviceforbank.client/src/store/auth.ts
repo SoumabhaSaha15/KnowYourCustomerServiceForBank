@@ -1,7 +1,8 @@
-import base from "@/utils/axios-base";
-import { Store } from "@tanstack/react-store";
-import { useSelector } from "@tanstack/react-store";
-import { userResponse, type UserResponseType, type UserLoginType } from "@/validators/user";
+import { Store } from '@tanstack/react-store';
+import { useSelector } from '@tanstack/react-store';
+
+import base from '@/utils/axios-base';
+import { userResponse, type UserResponseType, type UserLoginType } from '@/validators/user';
 
 export type AuthActions = {
   isSessionActive: () => Promise<boolean>;
@@ -57,7 +58,7 @@ export const authActions: AuthActions = {
   },
 
   loginWithCred: async (data: UserLoginType) => {
-    const res = await base.post<UserResponseType>("/user/login", data, {
+    const res = await base.post<UserResponseType>('/user/login', data, {
       schema: userResponse,
     });
 
@@ -75,7 +76,7 @@ export const authActions: AuthActions = {
   },
 
   logout: async () => {
-    const res = await base.get("/user/logout");
+    const res = await base.get('/user/logout');
     if (res.status === 204) {
       authStore.setState((state) => ({
         ...state,

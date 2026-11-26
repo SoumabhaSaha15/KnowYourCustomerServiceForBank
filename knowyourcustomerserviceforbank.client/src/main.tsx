@@ -1,19 +1,21 @@
 import './index.css';
-import theme from "@/config/theme";
-import { StrictMode } from 'react';
-import Pending from '@/shared/Pending';
-import NotFound from '@/shared/NotFound';
-import { routeTree } from './routeTree.gen';
-import { SnackbarProvider } from 'notistack';
-import { createRoot } from 'react-dom/client'
-import { QueryClient } from "@tanstack/react-query";
 import CssBaseline from '@mui/material/CssBaseline';
-import { ThemeProvider } from '@mui/material/styles';
 import GlobalStyles from '@mui/material/GlobalStyles';
+import { ThemeProvider } from '@mui/material/styles';
 import { StyledEngineProvider } from '@mui/material/styles';
+import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister';
+import { QueryClient } from '@tanstack/react-query';
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { RouterProvider, createRouter } from '@tanstack/react-router';
-import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
-import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
+import { SnackbarProvider } from 'notistack';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+
+import theme from '@/config/theme';
+import NotFound from '@/shared/NotFound';
+import Pending from '@/shared/Pending';
+
+import { routeTree } from './routeTree.gen';
 
 const persister = createAsyncStoragePersister({ storage: window.localStorage });
 const queryClient = new QueryClient({
@@ -23,7 +25,6 @@ const queryClient = new QueryClient({
     },
   },
 });
-
 
 const router = createRouter({
   routeTree,
@@ -39,11 +40,9 @@ const router = createRouter({
 // Register things for typesafety
 declare module '@tanstack/react-router' {
   interface Register {
-    router: typeof router
+    router: typeof router;
   }
 }
-
-
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -51,10 +50,7 @@ createRoot(document.getElementById('root')!).render(
       <GlobalStyles styles="@layer theme, base, mui, components, utilities;" />
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <PersistQueryClientProvider
-          client={queryClient}
-          persistOptions={{ persister }}
-        >
+        <PersistQueryClientProvider client={queryClient} persistOptions={{ persister }}>
           <SnackbarProvider maxSnack={3} style={{ borderRadius: 16 }}>
             <RouterProvider router={router} />
           </SnackbarProvider>

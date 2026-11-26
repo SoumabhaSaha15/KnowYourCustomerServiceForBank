@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --radius-xs: var(--mui-shape-borderRadius-xs, 4px);
@@ -11,7 +11,8 @@
 
 * {
   scroll-behavior: smooth;
-  transition-property: color, background-color, border-color, box-shadow, opacity, scale, radius, rotate;
+  transition-property: all;
+  /* color, background-color, border-color, box-shadow, opacity, scale, radius, rotate; */
   transition-timing-function: ease-in-out;
   transition-duration: 0.1s;
 }

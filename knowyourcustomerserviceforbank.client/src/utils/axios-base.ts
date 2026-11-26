@@ -1,15 +1,15 @@
+import axios, { type AxiosResponse } from 'axios';
 // import Cookies from "js-cookie";
-import { type ZodType } from "zod";
-import axios, { type AxiosResponse } from "axios";
+import { type ZodType } from 'zod';
 
-declare module "axios" {
+declare module 'axios' {
   export interface AxiosRequestConfig {
     schema?: ZodType<unknown>;
   }
 }
 
 const base = axios.create({
-  baseURL: "/api",
+  baseURL: '/api',
   withCredentials: true,
 });
 
@@ -21,7 +21,7 @@ const customFormSerializer = (data: object): FormData => {
     else if (value instanceof File || value instanceof Blob) formData.append(key, value); // 2. Handle Files/Blobs (Base case)
     else if (Array.isArray(value))
       value.forEach((item, index) => appendRecursive(`${key}[${index}]`, item)); // 3. Handle Arrays (RECURSIVE)
-    else if (value !== null && typeof value === "object" && !(value instanceof Date))
+    else if (value !== null && typeof value === 'object' && !(value instanceof Date))
       Object.entries(value).forEach(([subKey, subValue]) =>
         appendRecursive(`${key}[${subKey}]`, subValue),
       );
@@ -47,8 +47,8 @@ const customFormSerializer = (data: object): FormData => {
 
 base.interceptors.request.use(
   (config) => {
-    const contentType = config.headers?.["Content-Type"];
-    if (contentType === "multipart/form-data")
+    const contentType = config.headers?.['Content-Type'];
+    if (contentType === 'multipart/form-data')
       if (config.data && !(config.data instanceof FormData))
         config.data = customFormSerializer(config.data);
     // If we have data that isn't already FormData (like a plain object with FileList)
