@@ -1,4 +1,4 @@
-import { Login } from '@mui/icons-material';
+import { Login } from "@mui/icons-material";
 import {
   Container,
   Box,
@@ -7,15 +7,15 @@ import {
   Typography,
   Stack,
   CircularProgress,
-} from '@mui/material';
-import { useForm } from '@tanstack/react-form';
-import { createFileRoute } from '@tanstack/react-router';
+} from "@mui/material";
+import { useForm } from "@tanstack/react-form";
+import { createFileRoute } from "@tanstack/react-router";
 
-import PasswordInputField from '@/components/PasswordInputField';
+import PasswordInputField from "@/components/PasswordInputField";
 // import React from 'react';
-import base from '@/utils/axios-base';
-import { userLogin } from '@/validators/user';
-export const Route = createFileRoute('/login')({
+import base from "@/utils/axios-base";
+import { userLogin } from "@/validators/user";
+export const Route = createFileRoute("/login")({
   component: RouteComponent,
 });
 
@@ -24,7 +24,7 @@ function RouteComponent() {
     validators: { onChange: userLogin },
     onSubmit: async ({ value }) => {
       try {
-        void base.post('/Auth', value).then(console.dir);
+        void base.post("/Auth", value).then(console.dir);
       } catch (error) {
         console.error(error);
       }
@@ -53,12 +53,12 @@ function RouteComponent() {
             variant="h5"
             component="h5"
             sx={{
-              borderColor: 'divider',
-              backgroundColor: 'secondary.main',
-              color: 'secondary.contrastText',
+              borderColor: "divider",
+              backgroundColor: "secondary.main",
+              color: "secondary.contrastText",
             }}
             className="w-full max-w-160 p-2 rounded-md text-center font-black h-14"
-            children={'Login'}
+            children={"Login"}
             gutterBottom
           />
 
@@ -107,7 +107,7 @@ function RouteComponent() {
                 startIcon={<Login />}
                 disabled={!canSubmit}
               >
-                {' '}
+                {" "}
                 {isSubmitting && <CircularProgress aria-label="Loading…" />}
                 Log In
               </Button>

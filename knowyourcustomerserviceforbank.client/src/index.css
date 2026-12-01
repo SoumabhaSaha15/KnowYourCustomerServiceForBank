@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @theme {
   --radius-xs: var(--mui-shape-borderRadius-xs, 4px);

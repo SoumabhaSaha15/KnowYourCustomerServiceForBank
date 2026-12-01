@@ -1,4 +1,4 @@
-import { createTheme } from '@mui/material/styles';
+import { createTheme } from "@mui/material/styles";
 
 const theme = createTheme({
   spacing: 4,
@@ -6,47 +6,47 @@ const theme = createTheme({
     light: {
       palette: {
         primary: {
-          main: '#427BFF',
-          light: '#6C90FE',
-          dark: '#2F5FD1',
-          contrastText: '#FFFFFF',
+          main: "#427BFF",
+          light: "#6C90FE",
+          dark: "#2F5FD1",
+          contrastText: "#FFFFFF",
         },
         secondary: {
-          main: '#1F1F1F',
-          contrastText: '#FFFFFF',
+          main: "#1F1F1F",
+          contrastText: "#FFFFFF",
         },
         background: {
-          default: '#F7F9FC',
-          paper: '#FFFFFF',
+          default: "#F7F9FC",
+          paper: "#FFFFFF",
         },
         text: {
-          primary: '#1F1F1F',
-          secondary: '#5F6673',
+          primary: "#1F1F1F",
+          secondary: "#5F6673",
         },
-        divider: '#E5E9F0',
+        divider: "#E5E9F0",
       },
     },
     dark: {
       palette: {
         primary: {
-          main: '#6C90FE',
-          light: '#9DB7FF',
-          dark: '#427BFF',
-          contrastText: '#FFFFFF',
+          main: "#6C90FE",
+          light: "#9DB7FF",
+          dark: "#427BFF",
+          contrastText: "#FFFFFF",
         },
         secondary: {
-          main: '#D9E0EA',
-          contrastText: '#1F1F1F',
+          main: "#D9E0EA",
+          contrastText: "#1F1F1F",
         },
         background: {
-          default: '#101216',
-          paper: '#1F1F1F',
+          default: "#101216",
+          paper: "#1F1F1F",
         },
         text: {
-          primary: '#F3F5F8',
-          secondary: '#A8AFBC',
+          primary: "#F3F5F8",
+          secondary: "#A8AFBC",
         },
-        divider: '#2C313A',
+        divider: "#2C313A",
       },
     },
   },
@@ -68,7 +68,7 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 12, // Pill-shaped buttons
-          textTransform: 'none', // MD3 drops all-caps button text
+          textTransform: "none", // MD3 drops all-caps button text
         },
       },
     },
@@ -83,10 +83,10 @@ const theme = createTheme({
     MuiListItem: {
       styleOverrides: {
         root: {
-          paddingTop: '2px',
-          paddingBottom: '2px',
-          paddingLeft: '0',
-          paddingRight: '8px',
+          paddingTop: "2px",
+          paddingBottom: "2px",
+          paddingLeft: "0",
+          paddingRight: "8px",
         },
       },
     },
@@ -97,7 +97,7 @@ const theme = createTheme({
           borderTopLeftRadius: 0,
           borderBottomRightRadius: 50,
           borderTopRightRadius: 50,
-          boxShadow: 'none', // MD3 relies on tonal elevation over deep shadows
+          boxShadow: "none", // MD3 relies on tonal elevation over deep shadows
         },
       },
     },
@@ -105,21 +105,21 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 24,
-          boxShadow: 'none', // MD3 relies on tonal elevation over deep shadows
+          boxShadow: "none", // MD3 relies on tonal elevation over deep shadows
         },
       },
     },
     MuiFab: {
       styleOverrides: {
         extended: {
-          textTransform: 'none',
+          textTransform: "none",
         },
       },
     },
     MuiTab: {
       styleOverrides: {
         root: {
-          textTransform: 'none',
+          textTransform: "none",
         },
       },
     },

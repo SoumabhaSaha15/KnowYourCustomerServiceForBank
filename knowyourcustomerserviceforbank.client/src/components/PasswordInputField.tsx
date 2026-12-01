@@ -1,7 +1,7 @@
-import Visibility from '@mui/icons-material/Visibility';
-import VisibilityOff from '@mui/icons-material/VisibilityOff';
-import { TextField, IconButton, InputAdornment } from '@mui/material';
-import React from 'react';
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import { TextField, IconButton, InputAdornment } from "@mui/material";
+import React from "react";
 
 export default function PasswordInputField(props: React.ComponentProps<typeof TextField>) {
   // State is scoped ONLY to this input
@@ -10,7 +10,7 @@ export default function PasswordInputField(props: React.ComponentProps<typeof Te
   return (
     <TextField
       {...props}
-      type={showPassword ? 'text' : 'password'}
+      type={showPassword ? "text" : "password"}
       slotProps={{
         input: {
           endAdornment: (

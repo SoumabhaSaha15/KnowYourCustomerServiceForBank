@@ -1,6 +1,6 @@
-using System.Text.Json.Serialization;
+// using System.Text.Json.Serialization;
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+// using System.ComponentModel.DataAnnotations.Schema;
 using KnowYourCustomerServiceForBank.Server.Interfaces;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 namespace KnowYourCustomerServiceForBank.Server.Models;

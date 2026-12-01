@@ -1,6 +1,6 @@
-import Button from '@mui/material/Button';
-import Typography from '@mui/material/Typography';
-import { Link, useRouter } from '@tanstack/react-router';
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+import { Link, useRouter } from "@tanstack/react-router";
 
 /**
  * 404 page.
