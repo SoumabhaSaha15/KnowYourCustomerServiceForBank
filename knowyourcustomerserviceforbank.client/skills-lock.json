@@ -8,6 +8,13 @@
       "skillPath": "skills/material-ui-tailwind/SKILL.md",
       "computedHash": "048fe2035ac315249fbbe70df1fbcf1c16234efd66a52d17e46942b483efad4d"
     },
+    "modern-web-guidance": {
+      "source": "GoogleChrome/modern-web-guidance",
+      "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+      "sourceType": "github",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "computedHash": "3bbe99737af239ef4acf33763f7cdf2c9695a0f9a46d07597908a264708d7002"
+    },
     "tanstack-form": {
       "source": "tanstack-skills/tanstack-skills",
       "commit": "6f5521ecbdfbfa3d54d335eba6c8b4df0b804c03",

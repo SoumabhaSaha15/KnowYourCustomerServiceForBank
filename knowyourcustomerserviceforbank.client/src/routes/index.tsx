@@ -31,7 +31,7 @@ function LandingPage() {
 
   return (
     <Box
-      className="min-h-screen"
+      className="min-h-dvh"
       sx={{
         backgroundColor: "background.default",
         color: "text.primary",
@@ -39,70 +39,62 @@ function LandingPage() {
           `radial-gradient(circle at top left, color-mix(in srgb, ${theme.palette.primary.main} 20%, transparent), transparent 35%),linear-gradient(135deg, ${theme.palette.background.default} 0%, ${theme.palette.background.paper} 45%, ${theme.palette.background.default} 100%)`,
       }}
     >
-      {/* ── Navbar ── */}
-      <Container maxWidth="xl">
-        <Stack
-          direction="row"
-          spacing={2}
-          className="items-center justify-between px-6 py-6 lg:px-8"
-        >
-          {/* Logo */}
-          <Stack direction="row" spacing={2} className="items-center">
-            <Box
-              className="flex h-10 w-10 items-center justify-center rounded-full border-solid"
-              sx={{
-                borderWidth: 1,
-                bgcolor: "primary.main",
-                borderColor: "primary.light",
-              }}
-            >
-              <Box
-                component="img"
-                src="/favicon.svg"
-                alt="KYC-Flow logo"
-                className="h-10 w-10 object-contain"
-              />
-            </Box>
-            <Box>
-              <Typography variant="h6" className="tracking-wide" sx={{ color: "text.primary" }}>
-                KYC-Flow
-              </Typography>
-              <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                Banking onboarding platform
-              </Typography>
-            </Box>
-          </Stack>
-
-          {/* Nav links */}
+      <Box
+        component="header"
+        className="border-b border-solid"
+        sx={{ borderColor: "divider", bgcolor: "background.default" }}
+      >
+        <Container maxWidth="xl">
           <Stack
-            direction="row"
-            spacing={3}
-            className="hidden text-sm md:flex"
-            sx={{ color: "text.secondary" }}
+            direction={{ xs: "column", sm: "row" }}
+            spacing={{ xs: 2, sm: 3 }}
+            className="items-start justify-between px-5 py-5 sm:items-center sm:px-8"
           >
-            {["features", "workflow", "contact"].map((section) => (
-              <Link
-                key={section}
-                // component="a"
-                href={`#${section}`}
-                className="capitalize transition-colors"
+            <Stack direction="row" spacing={2} className="items-center">
+              <Box
+                className="flex size-11 items-center justify-center rounded-2xl border border-solid"
                 sx={{
-                  color: "text.secondary",
-                  "&:hover": { color: "text.primary" },
+                  bgcolor: "primary.main",
+                  borderColor: "primary.light",
                 }}
               >
-                {section.charAt(0).toUpperCase() + section.slice(1)}
-              </Link>
-            ))}
-          </Stack>
-        </Stack>
-      </Container>
+                <Box component="img" src="/favicon.svg" alt="" className="size-10 object-contain" />
+              </Box>
+              <Box>
+                <Typography variant="h6" className="tracking-wide" sx={{ color: "text.primary" }}>
+                  KYC-Flow
+                </Typography>
+                <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                  Banking onboarding platform
+                </Typography>
+              </Box>
+            </Stack>
 
-      {/* ── Hero ── */}
-      <Container maxWidth="xl" className="pb-20">
+            <Box component="nav" aria-label="On this page">
+              <Stack direction="row" spacing={{ xs: 1, sm: 2 }} className="flex-wrap text-sm">
+                {["features", "workflow", "contact"].map((section) => (
+                  <Link
+                    key={section}
+                    href={`#${section}`}
+                    className="inline-flex min-h-10 items-center rounded-full px-3 capitalize transition-colors"
+                    sx={{
+                      color: "text.secondary",
+                      "&:hover": { color: "text.primary", bgcolor: "action.hover" },
+                    }}
+                  >
+                    {section}
+                  </Link>
+                ))}
+              </Stack>
+            </Box>
+          </Stack>
+        </Container>
+      </Box>
+
+      <Container component="main" maxWidth="xl" className="pb-16 pt-8 sm:pb-20 sm:pt-12">
         <Paper
-          elevation={4}
-          className="grid items-center gap-10 p-8 backdrop-blur-sm xl:grid-cols-[1.1fr_0.9fr] xl:p-12 border rounded-xl border-solid"
+          elevation={0}
+          className="grid items-center gap-10 rounded-3xl border border-solid p-6 sm:p-9 xl:grid-cols-[1.1fr_0.9fr] xl:p-12"
           sx={{
             bgcolor: "background.paper",
             borderColor: "divider",
@@ -118,10 +110,12 @@ function LandingPage() {
             />
             <Typography
               variant="h2"
+              component="h1"
               className="mt-6 font-semibold tracking-tight"
               sx={{
                 color: "text.primary",
                 fontSize: { xs: "2.25rem", sm: "3rem", lg: "3.75rem" },
+                lineHeight: 1.12,
               }}
             >
               Modern KYC workflows for faster, safer account approvals.
@@ -161,7 +155,7 @@ function LandingPage() {
           {/* Progress card */}
           <Paper
             elevation={8}
-            className="p-6 hover:scale-95 rounded-xl border border-solid"
+            className="rounded-2xl border border-solid p-5 sm:p-6"
             sx={{
               bgcolor: "background.default",
               borderColor: "divider",
@@ -212,20 +206,23 @@ function LandingPage() {
         </Paper>
 
         {/* ── Feature cards ── */}
-        <Box id="features" className="mt-16 grid gap-6 md:grid-cols-3">
+        <Box
+          id="features"
+          component="section"
+          aria-label="Platform features"
+          className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-3"
+        >
           {highlights.map((item) => (
             <Paper
               key={item.title}
-              elevation={2}
-              className="p-6 hover:scale-105 border rounded-xl"
+              elevation={0}
+              className="rounded-2xl border border-solid p-6"
               sx={{
                 bgcolor: "background.paper",
-                // borderWidth: 1,
-                // borderRadius: 2,
                 borderColor: "divider",
               }}
             >
-              <Typography variant="h6" sx={{ color: "text.primary" }}>
+              <Typography component="h2" variant="h6" sx={{ color: "text.primary" }}>
                 {item.title}
               </Typography>
               <Typography
@@ -242,8 +239,10 @@ function LandingPage() {
         {/* ── Workflow section ── */}
         <Paper
           id="workflow"
-          elevation={2}
-          className="mt-16 p-8 lg:p-10 border rounded-xl"
+          component="section"
+          aria-labelledby="workflow-title"
+          elevation={0}
+          className="mt-12 rounded-3xl border border-solid p-6 sm:mt-16 sm:p-8 lg:p-10"
           sx={{
             bgcolor: "background.paper",
             borderWidth: 1,
@@ -264,7 +263,13 @@ function LandingPage() {
               >
                 Workflow
               </Typography>
-              <Typography variant="h4" className="mt-3" sx={{ color: "text.primary" }}>
+              <Typography
+                id="workflow-title"
+                component="h2"
+                variant="h4"
+                className="mt-3"
+                sx={{ color: "text.primary" }}
+              >
                 Built for compliance teams and digital banking teams alike.
               </Typography>
               <Typography
@@ -284,19 +289,18 @@ function LandingPage() {
             />
           </Stack>
 
-          <Box className="mt-8 grid gap-4 md:grid-cols-3">
+          <Box component="ol" className="mt-8 grid list-none gap-4 p-0 md:grid-cols-3">
             {[
               "Register customer profile",
               "Upload and verify documents",
               "Approve or reject with audit trail",
             ].map((step) => (
               <Box
+                component="li"
                 key={step}
-                className="p-4 text-sm hover:scale-105"
+                className="rounded-2xl border border-solid p-4 text-sm"
                 sx={{
                   backgroundColor: "action.hover",
-                  borderWidth: 1,
-                  borderRadius: 1.5,
                   borderColor: "divider",
                   color: "text.secondary",
                 }}
@@ -308,8 +312,8 @@ function LandingPage() {
         </Paper>
       </Container>
 
-      {/* ── Footer ── */}
       <Box
+        component="footer"
         id="contact"
         sx={{
           borderTop: "1px solid",
